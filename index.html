@@ -154,25 +154,59 @@
     <div class="fixed top-0 -right-4 w-72 h-72 bg-cyan-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
     <div class="fixed -bottom-8 left-20 w-72 h-72 bg-purple-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
 
-    <nav class="fixed top-0 w-full z-[100] px-6 py-5 glass border-b border-white/5">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <div class="text-2xl font-bold tracking-tighter">
-                FLEXI<span class="text-flexiAccent">DEV STUDIO</span>
-            </div>
-            <div class="hidden lg:flex gap-8 items-center text-xs font-bold uppercase tracking-widest">
-                <a href="#home" class="hover:text-flexiAccent transition">Home</a>
-                <a href="#about" class="hover:text-flexiAccent transition">About</a>
-                <a href="#services" class="hover:text-flexiAccent transition">Services</a>
-                <a href="#work" class="hover:text-flexiAccent transition">Portfolio</a>
-<a href="#creative-pricing" class="hover:text-flexiAccent transition">Packages</a>
-                <a href="#contact" class="hover:text-flexiAccent transition">Contact</a>
-<button onclick="toggleStore()" class="text-flexiAccent border border-flexiAccent/30 px-4 py-1 rounded-lg hover:bg-flexiAccent hover:text-black transition flex items-center gap-2">
-    <i class="bi bi-cart3"></i> Store
-</button>
-                <a href="https://wa.me/2349160368712?text=Hi%20im%20...%2C%20ill%20like%20t%20build%20a%20website" class="bg-flexiAccent text-black px-6 py-2 rounded-full font-bold hover:scale-110 transition">Start Project</a>
-            </div>
+    <nav class="fixed top-0 w-full z-[100] px-6 py-4 glass border-b border-white/5">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <div class="text-xl md:text-2xl font-bold tracking-tighter">
+            FLEXI<span class="text-flexiAccent">DEV STUDIO</span>
         </div>
-    </nav>
+        
+        <div class="hidden lg:flex gap-8 items-center text-xs font-bold uppercase tracking-widest">
+            <a href="#home" class="hover:text-flexiAccent transition">Home</a>
+            <a href="#about" class="hover:text-flexiAccent transition">About</a>
+            <a href="#services" class="hover:text-flexiAccent transition">Services</a>
+            <a href="#work" class="hover:text-flexiAccent transition">Portfolio</a>
+            <a href="#creative-pricing" class="hover:text-flexiAccent transition">Packages</a>
+            <a href="https://wa.me/2349160368712" class="bg-flexiAccent text-black px-6 py-2 rounded-full font-bold">Start Project</a>
+        </div>
+
+        <button onclick="toggleMobileMenu()" class="lg:hidden text-2xl text-flexiAccent">
+            <i class="bi bi-list" id="menu-icon"></i>
+        </button>
+    </div>
+
+    <div id="mobile-nav" class="hidden lg:hidden flex-col gap-4 pt-6 pb-4 text-center font-bold uppercase tracking-widest text-sm border-t border-white/10 mt-4">
+        <a href="#home" onclick="toggleMobileMenu()" class="block py-2">Home</a>
+        <a href="#services" onclick="toggleMobileMenu()" class="block py-2">Services</a>
+        <a href="#work" onclick="toggleMobileMenu()" class="block py-2">Portfolio</a>
+        <a href="#creative-pricing" onclick="toggleMobileMenu()" class="block py-2">Packages</a>
+        <a href="https://wa.me/2349160368712" class="block bg-flexiAccent text-black mx-auto px-6 py-2 rounded-full w-fit">Start Project</a>
+    </div>
+</nav>
+
+<section id="home" class="min-h-screen flex items-center pt-24 pb-12">
+    </section>
+
+<section id="about" class="py-16 md:py-24 px-6">
+    </section>
+
+<section id="services" class="py-16 md:py-24 bg-white/5">
+    </section>
+
+<script>
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-nav');
+        const icon = document.getElementById('menu-icon');
+        menu.classList.toggle('hidden');
+        menu.classList.toggle('flex');
+        
+        // Switch icon between list and x
+        if (menu.classList.contains('hidden')) {
+            icon.classList.replace('bi-x', 'bi-list');
+        } else {
+            icon.classList.replace('bi-list', 'bi-x');
+        }
+    }
+</script>
 
     <section id="home" class="min-h-screen flex items-center relative pt-20">
         <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
